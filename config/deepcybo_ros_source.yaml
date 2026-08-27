@@ -1,0 +1,58 @@
+deepcybo_ros_source_node:
+  ros__parameters:
+    # TCP listener used by the DeepCybo workstation. Bind to the controller's
+    # LAN interface or 0.0.0.0. This node accepts body targets only.
+    bind_address: "0.0.0.0"
+    tcp_port: 5016
+
+    # The source publishes one Ruckig output every 10 ms. A target or measured
+    # robot state older than the timeout suppresses body raw publication.
+    publish_rate_hz: 100.0
+    target_stale_timeout_sec: 0.25
+    state_stale_timeout_sec: 0.25
+
+    # Human body output topics.
+    joint_state_topic: "/primeu/state/motor_joint_states"
+    waist_rpy_topic: "/waist_parallel_ik_node/current_rpy"
+    feedback_joint_names:
+      - "left_shoulder_pitch_joint"
+      - "left_shoulder_roll_joint"
+      - "left_shoulder_yaw_joint"
+      - "left_elbow_pitch_joint"
+      - "left_wrist_roll_joint"
+      - "left_wrist_pitch_joint"
+      - "left_wrist_yaw_joint"
+      - "right_shoulder_pitch_joint"
+      - "right_shoulder_roll_joint"
+      - "right_shoulder_yaw_joint"
+      - "right_elbow_pitch_joint"
+      - "right_wrist_roll_joint"
+      - "right_wrist_pitch_joint"
+      - "right_wrist_yaw_joint"
+      - "neck_yaw_joint"
+      - "neck_roll_joint"
+      - "neck_pitch_joint"
+    left_arm_topic: "/primeu/control/human/raw/left_arm_commands"
+    right_arm_topic: "/primeu/control/human/raw/right_arm_commands"
+    neck_topic: "/primeu/control/human/raw/neck_commands"
+    waist_target_topic: "/waist_parallel_ik_node/target_rpy"
+
+    # DeepCybo targets arrive at the visual-model rate, unlike high-rate mocap.
+    # Raise speed and acceleration moderately, but retain low jerk to smooth
+    # target steps. Values are in rad/s, rad/s^2, and rad/s^3. Each joint is
+    # planned independently, so the slower waist never slows arm motion.
+    arm_max_velocity_rad_s: 3.0
+    arm_max_acceleration_rad_s2: 7.0
+    arm_max_jerk_rad_s3: 40.0
+    # Wrists need quicker orientation correction than shoulder/elbow motion.
+    wrist_max_velocity_rad_s: 3.0
+    wrist_max_acceleration_rad_s2: 7.0
+    wrist_max_jerk_rad_s3: 50.0
+
+    neck_max_velocity_rad_s: 1.2
+    neck_max_acceleration_rad_s2: 8.0
+    neck_max_jerk_rad_s3: 50.0
+
+    waist_max_velocity_rad_s: 0.5
+    waist_max_acceleration_rad_s2: 4.0
+    waist_max_jerk_rad_s3: 20.0
