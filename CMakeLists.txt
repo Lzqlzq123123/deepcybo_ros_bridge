@@ -28,6 +28,10 @@ install(TARGETS
   deepcybo_ros_source_node
   DESTINATION lib/${PROJECT_NAME}
 )
+install(PROGRAMS
+  scripts/deepcybo_hand_command_bridge.py
+  DESTINATION lib/${PROJECT_NAME}
+)
 install(DIRECTORY config
   DESTINATION share/${PROJECT_NAME}
 )

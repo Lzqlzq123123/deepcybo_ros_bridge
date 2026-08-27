@@ -6,8 +6,8 @@ established PrimeU human raw body topics. Ruckig is re-based from the measured
 arm/neck JointState and measured waist RPY whenever fresh feedback arrives. It
 has no 60D trajectory bridge.
 
-`deepcybo_ros_source_node` does not subscribe to Manus and does not publish
-hand commands.  The separate TCP hand bridge exclusively publishes the human
+`deepcybo_ros_source_node` does not subscribe to Manus. The package also
+installs a separate TCP hand bridge, which exclusively publishes the human
 left and right hand command topics.
 
 Build and start both bridges on the controller after the normal
@@ -22,7 +22,7 @@ source install/setup.bash
 ros2 run deepcybo_ros_source deepcybo_ros_source_node --ros-args \
   --params-file /home/lzq/ros2_ws/src/deepcybo_ros_source/config/deepcybo_ros_source.yaml
 
-python3 /home/lzq/ros2_ws/src/wuji-retargeting/example/deepcybo_hand_command_bridge.py \
+ros2 run deepcybo_ros_source deepcybo_hand_command_bridge.py \
   --host 0.0.0.0 --port 5017 --stale-timeout-sec 0.25
 ```
 
